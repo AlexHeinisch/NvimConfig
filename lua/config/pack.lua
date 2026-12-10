@@ -91,6 +91,9 @@ vim.pack.add({
   gh 'theHamsta/nvim-dap-virtual-text',
   gh 'JetBrains/intellij-lsp.nvim',
 
+  -- HTTP client for IntelliJ-style .http files (the repo moved; the old mistweaverco URL redirects)
+  gh 'dont-be-evil-company/kulala.nvim',
+
   -- Habits: hints for inefficient motions (`:Hardtime report`)
   gh 'm4xshen/hardtime.nvim',
 }, { load = true, confirm = false })
@@ -112,6 +115,7 @@ local deferred = {
   'conform',
   'debug',
   'intellij-lsp',
+  'kulala',
 }
 
 for _, module in ipairs(eager) do

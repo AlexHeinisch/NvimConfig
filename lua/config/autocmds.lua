@@ -48,6 +48,11 @@ vim.api.nvim_create_autocmd('FileChangedShellPost', {
   end,
 })
 
+-- IntelliJ HTTP client files (kulala, see plugins/kulala.lua): Neovim detects *.http but not *.rest.
+-- Here rather than in the deferred plugin module, so files opened from the command line are detected too.
+vim.filetype.add { extension = { rest = 'rest' } }
+vim.treesitter.language.register('http', 'rest') -- same syntax, highlight .rest with the http parser
+
 local json_utils = require 'util.json'
 vim.api.nvim_create_user_command('FormatJson', function(opts)
   json_utils.format_json(opts.line1, opts.line2)
